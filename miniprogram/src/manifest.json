@@ -1,0 +1,18 @@
+{
+  "name": "一叶春秋",
+  "appid": "",
+  "description": "国风茶叶商城：逛茶、藏茶、下单、查物流（本地体验版）",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "requiredPrivateInfos": []
+  },
+  "h5": { "title": "一叶春秋·茶铺" }
+}

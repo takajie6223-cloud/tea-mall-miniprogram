@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8" /><title>LOADING</title>
+<style>html,body{margin:0;padding:0;height:100%;background:#f7f3e9}iframe{width:100%;height:100%;border:none}</style>
+</head>
+<body>
+<iframe id="f"></iframe>
+<script>
+  const q = new URLSearchParams(location.search);
+  const page = q.get("page") || "/pages/index/index";
+  const wait = parseInt(q.get("wait") || "5000", 10);
+  document.getElementById("f").src = "/#" + page;
+  setTimeout(() => { document.title = "READY"; }, wait);
+</script>
+</body>
+</html>

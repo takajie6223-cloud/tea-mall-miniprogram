@@ -1,0 +1,40 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationStyle": "custom", "navigationBarTitleText": "一叶春秋" } },
+    { "path": "pages/market/market", "style": { "navigationBarTitleText": "茶市" } },
+    { "path": "pages/cart/cart", "style": { "navigationBarTitleText": "茶篮" } },
+    { "path": "pages/fav/fav", "style": { "navigationBarTitleText": "藏茶阁" } },
+    { "path": "pages/mine/mine", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/goods/goods", "style": { "navigationBarTitleText": "茶品详情" } },
+    { "path": "pages/search/search", "style": { "navigationBarTitleText": "寻茶" } },
+    { "path": "pages/checkout/checkout", "style": { "navigationBarTitleText": "确认订单" } },
+    { "path": "pages/orders/orders", "style": { "navigationBarTitleText": "我的订单" } },
+    { "path": "pages/order/order", "style": { "navigationBarTitleText": "订单详情" } },
+    { "path": "pages/logistics/logistics", "style": { "navigationBarTitleText": "物流轨迹" } },
+    { "path": "pages/address/address", "style": { "navigationBarTitleText": "收货地址" } },
+    { "path": "pages/addressedit/addressedit", "style": { "navigationBarTitleText": "编辑地址" } },
+    { "path": "pages/coupons/coupons", "style": { "navigationBarTitleText": "优惠券" } },
+    { "path": "pages/articles/articles", "style": { "navigationBarTitleText": "茶事知微" } },
+    { "path": "pages/article/article", "style": { "navigationBarTitleText": "茶文" } },
+    { "path": "pages/review/review", "style": { "navigationBarTitleText": "茶友评鉴" } },
+    { "path": "pages/about/about", "style": { "navigationBarTitleText": "关于茶铺" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#f7f3e9",
+    "backgroundColor": "#f7f3e9"
+  },
+  "tabBar": {
+    "color": "#8a8375",
+    "selectedColor": "#3a5f46",
+    "backgroundColor": "#fffdf6",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "茶铺" },
+      { "pagePath": "pages/market/market", "text": "茶市" },
+      { "pagePath": "pages/cart/cart", "text": "茶篮" },
+      { "pagePath": "pages/fav/fav", "text": "藏茶" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  }
+}

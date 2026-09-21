@@ -1,0 +1,13 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# 本地配置与数据（含密钥/演示库，勿入库）
+backend/config.json
+backend/data/
+
+# 日志
+*.log

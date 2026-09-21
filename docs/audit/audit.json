@@ -1,0 +1,24 @@
+[
+  {
+    "page": "index",
+    "url": "/pages/index/index",
+    "shotKB": 719,
+    "bodyPreview": "一叶春秋 | YI YE CHUN QIU · TEA HOUSE | 茶 | ⌕ | 寻一味茶 · 试试「明前」「枣香」 | 明前一手青 | 西湖龙井 新茶到店 | 一壶煮山水 | 陈年普洱 老茶开仓 | 绿茶 | GREEN TEA | 红茶 | BLACK TEA | 乌龙 | OOLON",
+    "steps": [],
+    "console": [],
+    "exceptions": [],
+    "netfail": [],
+    "net4xx": []
+  },
+  {
+    "page": "cart",
+    "url": "/pages/cart/cart",
+    "shotKB": 139,
+    "bodyPreview": "茶篮 | ✓ | 茉莉花茶·雪毫特级 | 罐装 100g | ¥88 | － | 1 | ＋ | ✕ | ✓ | 全选 | 合计 ¥88 | 再选 ¥11 免运费 | 结算(1) | 茶铺 | 茶市 | 茶篮 | 藏茶 | 我的",
+    "steps": [],
+    "console": [],
+    "exceptions": [],
+    "netfail": [],
+    "net4xx": []
+  }
+]

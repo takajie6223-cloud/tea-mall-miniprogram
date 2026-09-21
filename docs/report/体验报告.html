@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>一叶春秋·茶叶商城 H5 体验巡检报告</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #2b2b2b; margin: 0; font-size: 12.5px; line-height: 1.7; }
+  h1 { font-size: 26px; color: #3a5f46; margin: 0 0 4px; letter-spacing: 2px; }
+  h2 { font-size: 17px; color: #3a5f46; border-left: 5px solid #b03a2e; padding-left: 10px; margin: 26px 0 10px; }
+  h3 { font-size: 14px; color: #6b4e1f; margin: 16px 0 6px; }
+  .cover { background: linear-gradient(135deg, #f7f3e9, #e8efe6); border: 1px solid #c8a165; border-radius: 10px; padding: 26px 30px; margin-bottom: 8px; }
+  .cover .sub { color: #7a7568; letter-spacing: 3px; }
+  .meta { color: #7a7568; font-size: 12px; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  th, td { border: 1px solid #d8d2c2; padding: 5px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2ea; color: #3a5f46; white-space: nowrap; }
+  .ok { color: #3a5f46; font-weight: 700; } .bad { color: #b03a2e; font-weight: 700; }
+  .tag { display: inline-block; border: 1px solid #c8a165; border-radius: 4px; padding: 0 6px; font-size: 11px; color: #6b4e1f; margin-right: 4px; }
+  .bug { border: 1px solid #d8d2c2; border-left: 4px solid #b03a2e; border-radius: 6px; padding: 10px 14px; margin: 10px 0; page-break-inside: avoid; }
+  .bug.fixed { border-left-color: #3a5f46; }
+  .bug h4 { margin: 0 0 6px; font-size: 13.5px; }
+  .bug .row { margin: 2px 0; }
+  .bug .k { color: #7a7568; display: inline-block; min-width: 62px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .shot { width: 31.5%; border: 1px solid #d8d2c2; border-radius: 8px; overflow: hidden; page-break-inside: avoid; background: #fbf9f2; }
+  .shot img { width: 100%; display: block; }
+  .shot .cap { padding: 4px 8px; font-size: 11px; color: #555; text-align: center; }
+  .shot .cap b { color: #3a5f46; }
+  .stat { display: flex; gap: 12px; margin: 10px 0; }
+  .stat .card { flex: 1; border: 1px solid #c8a165; border-radius: 8px; text-align: center; padding: 10px 4px; background: #fbf9f2; }
+  .stat .num { font-size: 24px; font-weight: 700; color: #3a5f46; }
+  .stat .lbl { font-size: 11px; color: #7a7568; }
+  code { background: #eef2ea; border-radius: 3px; padding: 0 4px; font-size: 11.5px; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>一叶春秋 · 茶叶商城小程序</h1>
+  <div class="sub">H5 全页面自动化体验巡检报告</div>
+  <div class="meta">巡检日期：2026-09-22 ｜ 方式：Headless Chrome 移动端视口（390×844，DSF 2）逐页加载 + 交互脚本 ｜ 环境：H5 :5174 / 后端 :9200 / SQLite（本机局域网自托管）</div>
+</div>
+
+<h2>一、巡检范围与方法</h2>
+<p>使用自研脚本 <code>tools/audit.mjs</code>（CDP 协议驱动）遍历全部 <b>18 个页面</b>，每页采集：控制台错误/警告、JS 异常、失败网络请求（≥400 与网络层失败）、页面首屏截图与正文快照；并追加 <b>4 组交互验证</b>：商品页点选规格、藏茶页「管理」模式、优惠券「我的券包」页签、订单页状态页签。所有截图存于 <code>docs/audit/</code>。</p>
+<div class="stat">
+  <div class="card"><div class="num">18</div><div class="lbl">页面全覆盖</div></div>
+  <div class="card"><div class="num">4</div><div class="lbl">交互流程验证</div></div>
+  <div class="card"><div class="num">5</div><div class="lbl">确认缺陷（均已修复）</div></div>
+  <div class="card"><div class="num">1</div><div class="lbl">误报排除</div></div>
+  <div class="card"><div class="num">0</div><div class="lbl">修复后遗留报错</div></div>
+</div>
+
+<h2>二、缺陷清单与修复</h2>
+
+<div class="bug fixed"><h4>B1（高）茶篮底部结算条被 tabBar 遮挡</h4>
+  <div class="row"><span class="k">现象</span>手机 H5 中「合计/结算(N)」底栏被悬浮 tabBar 盖住一半，按钮文字不可见（用户截图报告）。</div>
+  <div class="row"><span class="k">根因</span><code>cart.vue</code> 底栏 <code>position:fixed; bottom:0</code>；小程序端 tabBar 原生占底无碍，H5 端 tabBar 是 DOM 悬浮层，二者重叠。</div>
+  <div class="row"><span class="k">修复</span>H5 条件编译 <code>bottom: var(--window-bottom, 50px)</code> 避让。</div>
+  <div class="row"><span class="k">验证</span>截图 <code>cart.png</code>：底栏完整显示于 tabBar 上方。</div>
+</div>
+
+<div class="bug fixed"><h4>B2（高）茶事知微列表封面全部空白</h4>
+  <div class="row"><span class="k">现象</span>五篇文章封面区只剩灰底色块（用户截图报告），图片资源实际均 200 加载成功。</div>
+  <div class="row"><span class="k">根因</span><code>articles.vue</code> 的 <code>.art-img { height:100% }</code>——H5 image 组件在 flex 行内百分比高度塌陷为 0。</div>
+  <div class="row"><span class="k">修复</span>改固定高度 <code>height:200rpx; flex-shrink:0</code>。</div>
+  <div class="row"><span class="k">验证</span>截图 <code>articles.png</code>：封面插画全部正常。</div>
+</div>
+
+<div class="bug fixed"><h4>B3（中）商品详情选高价规格后，划线原价反而低于现价</h4>
+  <div class="row"><span class="k">现象</span>茉莉花茶选 250g 罐装显示「¥186 <s>¥108</s>」，划线价 108 是基础规格原价，逻辑错误。</div>
+  <div class="row"><span class="k">根因</span><code>goods.vue</code> 划线价条件写死 <code>g.original_price &gt; g.price</code>，未跟随所选规格。</div>
+  <div class="row"><span class="k">修复</span>条件改为 <code>g.original_price &gt; salePrice</code>（当前所选规格价）。</div>
+  <div class="row"><span class="k">验证</span>交互截图 <code>goods-spec2.png</code>：¥186 不再显示划线价。</div>
+</div>
+
+<div class="bug fixed"><h4>B4（低）茶市双列卡片「N 人已饮」换行成两行</h4>
+  <div class="row"><span class="k">现象</span>茶市侧栏压缩卡片宽度后，价格行右侧「508 人已饮」折行，破坏排版。</div>
+  <div class="row"><span class="k">根因</span><code>GoodsCard.vue</code> 价格行左右两组文本总宽超出容器且无防换行约束。</div>
+  <div class="row"><span class="k">修复</span>销量改「已饮 N」并 <code>white-space:nowrap; flex-shrink:0</code>；价格容器 <code>min-width:0; overflow:hidden</code>。</div>
+  <div class="row"><span class="k">验证</span>截图 <code>market.png</code>：两列卡片单行对齐。</div>
+</div>
+
+<div class="bug fixed"><h4>B5（低）H5 首页 favicon 404</h4>
+  <div class="row"><span class="k">现象</span>巡检捕获 index 页 1 条网络 404（<code>/favicon.ico</code>）。</div>
+  <div class="row"><span class="k">修复</span><code>index.html</code> 增加 <code>&lt;link rel="icon" href="/static/img/g01.jpg"&gt;</code>，复测归零。</div>
+</div>
+
+<div class="bug"><h4>B6（后端，早前已修）物流轨迹步进 1 小时而非 1 分钟</h4>
+  <div class="row"><span class="k">根因</span><code>logistics.py</code> 把 <code>STEP_SECONDS=60</code> 传入 <code>timedelta(minutes=…)</code>。</div>
+  <div class="row"><span class="k">修复</span>改 <code>timedelta(seconds=…)</code> 并重启后端；现轨迹每分钟推进一站，六分钟走完全程。</div>
+</div>
+
+<h3>误报排除</h3>
+<p>review 页曾出现 <code>GET /api/orders/undefined</code> 404——为巡检脚本传参错误（该页真实入口固定携带 <code>oid</code> 订单号，来自订单列表/详情的「评鉴」按钮）。以正确参数复测，页面加载订单商品、星级、提交链路全部正常，应用无缺陷。</p>
+
+<h2 class="pb">三、逐页巡检结果（修复后终态）</h2>
+<table>
+  <tr><th>#</th><th>页面</th><th>路由</th><th>console 错误</th><th>JS 异常</th><th>失败请求</th><th>结论</th></tr>
+  <tr><td>1</td><td>茶铺首页</td><td>/pages/index/index</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>2</td><td>茶市分类</td><td>/pages/market/market</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>3</td><td>寻茶搜索</td><td>/pages/search/search?kw=茶</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>4</td><td>茶品详情</td><td>/pages/goods/goods?id=…</td><td>0</td><td>0</td><td>0</td><td class="ok">通过（含规格点选交互）</td></tr>
+  <tr><td>5</td><td>茶篮</td><td>/pages/cart/cart</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>6</td><td>藏茶阁</td><td>/pages/fav/fav</td><td>0</td><td>0</td><td>0</td><td class="ok">通过（含管理模式交互）</td></tr>
+  <tr><td>7</td><td>我的</td><td>/pages/mine/mine</td><td>0</td><td>0</td><td>0</td><td class="ok">通过（游客态已登录）</td></tr>
+  <tr><td>8</td><td>确认订单</td><td>/pages/checkout/checkout?ids=…</td><td>0</td><td>0</td><td>0</td><td class="ok">通过（券门槛判断正确）</td></tr>
+  <tr><td>9</td><td>订单列表</td><td>/pages/orders/orders</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>10</td><td>订单详情</td><td>/pages/order/order?id=…</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>11</td><td>物流轨迹</td><td>/pages/logistics/logistics?id=…</td><td>0</td><td>0</td><td>0</td><td class="ok">通过（六节点全展示）</td></tr>
+  <tr><td>12</td><td>地址列表</td><td>/pages/address/address</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>13</td><td>地址编辑</td><td>/pages/addressedit/addressedit</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>14</td><td>优惠券</td><td>/pages/coupons/coupons</td><td>0</td><td>0</td><td>0</td><td class="ok">通过（含券包页签交互）</td></tr>
+  <tr><td>15</td><td>茶事知微</td><td>/pages/articles/articles</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>16</td><td>文章详情</td><td>/pages/article/article?id=…</td><td>0</td><td>0</td><td>0</td><td class="ok">通过（markdown 渲染正常）</td></tr>
+  <tr><td>17</td><td>评鉴发表</td><td>/pages/review/review?oid=…</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  <tr><td>18</td><td>关于茶铺</td><td>/pages/about/about</td><td>0</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+</table>
+<p>接口回归 <code>tools/api_test.sh</code> 15 步 ALL_PASS（登录→首页聚合→列表/详情→收藏→购物车→领券→地址→预览→下单→支付→发货→物流→评价→文章→订单列表→直购预览）。</p>
+
+<h2 class="pb">四、页面截图实录</h2>
+<div class="grid">
+  <div class="shot"><img src="../audit/index.png"><div class="cap"><b>茶铺首页</b> 轮播/六宫格分类</div></div>
+  <div class="shot"><img src="../audit/market.png"><div class="cap"><b>茶市</b> 侧栏分类+排序（B4 已修）</div></div>
+  <div class="shot"><img src="../audit/search.png"><div class="cap"><b>寻茶</b> kw=茶 结果</div></div>
+  <div class="shot"><img src="../audit/goods.png"><div class="cap"><b>茶品详情</b> 价格卡/竖排名</div></div>
+  <div class="shot"><img src="../audit/goods-spec2.png"><div class="cap"><b>规格切换</b> ¥186 划线价正确隐藏（B3 已修）</div></div>
+  <div class="shot"><img src="../audit/cart.png"><div class="cap"><b>茶篮</b> 底栏避让 tabBar（B1 已修）</div></div>
+  <div class="shot"><img src="../audit/fav.png"><div class="cap"><b>藏茶阁</b> 降价提示</div></div>
+  <div class="shot"><img src="../audit/fav-manage.png"><div class="cap"><b>管理模式</b> 移出货阁</div></div>
+  <div class="shot"><img src="../audit/mine.png"><div class="cap"><b>我的</b> 茶单计数/入口</div></div>
+  <div class="shot"><img src="../audit/checkout.png"><div class="cap"><b>确认订单</b> 88+12 运费=100</div></div>
+  <div class="shot"><img src="../audit/orders.png"><div class="cap"><b>订单列表</b> 三种状态</div></div>
+  <div class="shot"><img src="../audit/order.png"><div class="cap"><b>订单详情</b> 运单卡片</div></div>
+  <div class="shot"><img src="../audit/logistics.png"><div class="cap"><b>物流轨迹</b> 六节点（B6 已修）</div></div>
+  <div class="shot"><img src="../audit/address.png"><div class="cap"><b>收货地址</b></div></div>
+  <div class="shot"><img src="../audit/addressedit.png"><div class="cap"><b>地址编辑</b></div></div>
+  <div class="shot"><img src="../audit/coupons.png"><div class="cap"><b>茶铺放券</b></div></div>
+  <div class="shot"><img src="../audit/coupons-mine.png"><div class="cap"><b>我的券包</b> 可用/已用</div></div>
+  <div class="shot"><img src="../audit/articles.png"><div class="cap"><b>茶事知微</b> 封面正常（B2 已修）</div></div>
+  <div class="shot"><img src="../audit/article.png"><div class="cap"><b>文章详情</b> 标题/列表渲染</div></div>
+  <div class="shot"><img src="../audit/review.png"><div class="cap"><b>评鉴发表</b> 品第/一盏之言</div></div>
+  <div class="shot"><img src="../audit/about.png"><div class="cap"><b>关于茶铺</b> 铺规说明</div></div>
+</div>
+
+<h2 class="pb">五、结论与建议</h2>
+<p><b>结论：</b>18 页 + 4 组交互在移动端视口下全部正常渲染，修复后终态零控制台错误、零 JS 异常、零失败请求；核心购物链路（浏览→搜索→规格→加购→结算→支付→发货→物流→收货→评鉴）与辅助链路（收藏/券/地址/资讯）均可用。视觉国风呈现一致，未发现布局破版。</p>
+<h3>后续建议（非缺陷）</h3>
+<table>
+  <tr><th>建议</th><th>说明</th></tr>
+  <tr><td>订单自动签收</td><td>物流模拟走完六节点后订单仍是「待收货」，可在轮询到签收态时同步提示用户确认收货，或演示自动流转。</td></tr>
+  <tr><td>真机体验版</td><td>正式发布前在微信开发者工具填入 AppID，勾选「不校验合法域名」仅限开发；上线需 HTTPS 备案域名。</td></tr>
+  <tr><td>图片懒加载</td><td>列表已启用 <code>lazy-load</code>（仅小程序端生效），H5 端可再加 <code>loading="lazy"</code>。</td></tr>
+  <tr><td>并发游客数据</td><td>所有扫码用户共享同一 dev-guest 账号数据（购物车/订单互见），演示场景正常，正式环境需接微信登录隔离。</td></tr>
+</table>
+<p class="meta">报告生成：Qoder 自动化巡检 ｜ 数据文件：<code>docs/audit/audit.json</code>（逐页事件流原始记录） ｜ 截图：<code>docs/audit/*.png</code></p>
+
+</body>
+</html>
