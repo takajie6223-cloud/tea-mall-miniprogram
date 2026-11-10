@@ -22,7 +22,10 @@ class AddrBody(BaseModel):
 def _check(body: AddrBody):
     if not body.name or not body.phone or not body.detail:
         raise HTTPException(400, "收件人、电话、详细地址必填")
-    if not (len(body.phone) in (11, 12) and body.phone.replace("+86", "").isdigit()):
+    clean = body.phone.strip().replace(" ", "").replace("-", "")
+    if clean.startswith("+86"):
+        clean = clean[3:]
+    if not (clean.isdigit() and len(clean) == 11):
         raise HTTPException(400, "手机号格式不对")
 
 
@@ -30,6 +33,15 @@ def _check(body: AddrBody):
 def lst(uid: str = Depends(current_user)):
     return {"addresses": rows(conn().execute(
         "SELECT * FROM addresses WHERE user_id=? ORDER BY is_default DESC, created_at DESC", (uid,)))}
+
+
+@router.get("/{aid}")
+def get_one(aid: str, uid: str = Depends(current_user)):
+    db = conn()
+    addr = db.execute("SELECT * FROM addresses WHERE id=? AND user_id=?", (aid, uid)).fetchone()
+    if not addr:
+        raise HTTPException(404, "地址不存在")
+    return {"address": dict(addr)}
 
 
 @router.post("")

@@ -51,6 +51,8 @@ def add_review(body: ReviewBody, uid: str = Depends(current_user)):
 def profile(uid: str = Depends(current_user)):
     db = conn()
     u = db.execute("SELECT id,nickname,created_at FROM users WHERE id=?", (uid,)).fetchone()
+    if not u:
+        raise HTTPException(401, "用户不存在或登录已失效")
     def cnt(sql):
         return db.execute(sql, (uid,)).fetchone()["c"]
     return {

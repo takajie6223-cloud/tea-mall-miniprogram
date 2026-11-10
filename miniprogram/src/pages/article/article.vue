@@ -23,7 +23,7 @@
           </view>
         </view>
         <view v-else-if="b.t === 'table'" class="b-table">
-          <view class="tr" :class="{ 'tr-head': i === 0 }" v-for="(row, ri) in b.rows" :key="ri">
+          <view class="tr" :class="{ 'tr-head': ri === 0 }" v-for="(row, ri) in b.rows" :key="ri">
             <view class="td" v-for="(cell, ci) in row" :key="ci">
               <text v-for="(s, k) in cell" :key="k" :class="[s.b ? 'bold' : '', ri === 0 ? 'th' : '']">{{ s.x }}</text>
             </view>

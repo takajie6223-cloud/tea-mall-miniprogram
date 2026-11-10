@@ -67,7 +67,7 @@
         <text class="sh-sub">杯杯见真章</text>
         <text class="sh-more" @click="toMarket('')">全部 ›</text>
       </view>
-      <scroll-view class="hot-scroll" scroll-view-x :show-scrollbar="false">
+      <scroll-view class="hot-scroll" scroll-x :show-scrollbar="false">
         <view class="hs-row">
           <view class="hot-card tea-card" v-for="g in home.hot" :key="g.id" @click="toGoods(g.id)">
             <image class="hot-img" :src="g.image" mode="aspectFill" />

@@ -22,14 +22,14 @@ def _pick_items(db, uid: str, body) -> list[dict]:
     """从购物车勾选行 或 直接购买(goods_id+spec_id+qty) 取出待购明细。"""
     out = []
     if body.get("source") == "direct":
-        g = db.execute("SELECT g.name, g.image, g.stock, s.id AS spec_id, s.name AS spec_name, s.price "
+        g = db.execute("SELECT g.name, g.image, g.stock, s.id AS spec_id, s.name AS spec_name, s.price, s.stock AS spec_stock "
                        "FROM goods g JOIN goods_specs s ON s.goods_id=g.id "
                        "WHERE g.id=? AND s.id=?",
                        (body.get("goods_id"), body.get("spec_id"))).fetchone()
         if not g:
             raise HTTPException(404, "茶品或规格不存在")
         qty = max(1, int(body.get("qty", 1)))
-        if g["stock"] < qty:
+        if g["stock"] < qty or g["spec_stock"] < qty:
             raise HTTPException(400, f"「{g['name']}」库存不足")
         out.append({"goods_id": body["goods_id"], "spec_id": g["spec_id"],
                     "name": g["name"], "spec_name": g["spec_name"], "image": g["image"],
@@ -48,6 +48,8 @@ def _pick_items(db, uid: str, body) -> list[dict]:
             out.append({"cart_id": r["id"], "goods_id": r["goods_id"], "spec_id": r["spec_id"],
                         "name": r["name"], "spec_name": r["spec_name"], "image": r["image"],
                         "price": r["price"], "qty": r["qty"]})
+    if not out:
+        raise HTTPException(400, "没有有效的结算商品")
     return out
 
 
